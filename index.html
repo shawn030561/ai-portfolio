@@ -3,102 +3,124 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>刘艺 · FDE / AI 交付方向</title>
-<meta name="description" content="刘艺的个人作品集：AI 客服 RAG、餐饮推荐系统、美食文化站。FDE 实习生方向，2028 届，每周可到岗 4–5 天。" />
-<meta property="og:title" content="刘艺 · FDE / AI 交付方向" />
-<meta property="og:description" content="三个能跑起来的项目：RAG 客服、餐饮推荐系统、已部署的展示站。" />
+<title>刘艺 · 作品集</title>
+<meta name="description" content="刘艺的作品集：AI 客服 RAG、餐饮推荐系统、React 展示站、期末周人格测试，以及一个匿名 AI 黑客松项目。" />
+<meta property="og:title" content="刘艺 · 作品集" />
+<meta property="og:description" content="五个能点开的项目：RAG 客服、推荐系统、React 展示站、人格测试、AI 黑客松。" />
 <style>
   :root{
-    --bg:#f6f7f9; --card:#ffffff; --ink:#14181f; --muted:#5b6472; --line:#e3e7ee;
-    --accent:#1f4e79; --accent-soft:#eaf1f8; --ok:#0f766e; --ok-bg:#e6f5f2;
-    --warn:#9a3412; --warn-bg:#fdf0e7;
+    --bg:#080b10; --panel:#0f151d; --panel-2:#131b25; --line:#1f2a37;
+    --ink:#e6edf6; --muted:#8b9aad; --dim:#5f6f82;
+    --mint:#5eead4; --blue:#60a5fa; --amber:#fbbf24; --rose:#fb7185;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
+    background:
+      radial-gradient(70vw 60vw at 85% -10%, rgba(96,165,250,.12), transparent 60%),
+      radial-gradient(60vw 50vw at -10% 110%, rgba(94,234,212,.10), transparent 60%),
+      var(--bg);
+    color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
-    background:var(--bg); color:var(--ink); line-height:1.65;
-    -webkit-font-smoothing:antialiased;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:980px;margin:0 auto;padding:56px 24px 72px}
-  header{border-bottom:2px solid var(--accent);padding-bottom:22px;margin-bottom:34px}
-  .name{font-size:40px;font-weight:800;letter-spacing:1px;line-height:1.1}
-  .role{margin-top:8px;font-size:16px;color:var(--accent);font-weight:700}
-  .meta{margin-top:10px;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 18px}
-  .meta a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #b9c2cf}
-  .meta a:hover{color:var(--accent);border-color:var(--accent)}
-  .badge{display:inline-block;font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-bg);
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:64px 24px 80px}
+  header{padding-bottom:28px;border-bottom:1px solid var(--line)}
+  .name{font-size:42px;font-weight:800;letter-spacing:.5px;line-height:1.1}
+  .name span{color:var(--mint)}
+  .role{margin-top:10px;font-size:16px;color:var(--blue);font-weight:700}
+  .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+  .meta a{text-decoration:none;border-bottom:1px dotted #33465c}
+  .meta a:hover{color:var(--mint);border-color:var(--mint)}
+  .badge{display:inline-block;font-size:11.5px;font-weight:700;color:#06231f;background:var(--mint);
     border-radius:999px;padding:2px 10px;margin-left:2px}
-  section{margin-top:36px}
-  h2{font-size:15px;letter-spacing:1.5px;color:var(--muted);font-weight:700;margin-bottom:14px}
-  .lead{font-size:15.5px;color:#2a3240;max-width:820px}
+  section{margin-top:44px}
+  h2{font-size:13px;letter-spacing:2px;color:var(--dim);font-weight:700;margin-bottom:16px;text-transform:uppercase}
+  .lead{font-size:15.5px;color:#c8d4e3;max-width:860px}
   .lead b{color:var(--ink)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;
-    display:flex;flex-direction:column;transition:box-shadow .18s ease,transform .18s ease}
-  .card:hover{box-shadow:0 10px 26px rgba(20,24,31,.07);transform:translateY(-2px)}
-  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
-    padding:3px 9px;border-radius:999px;margin-bottom:12px;width:fit-content}
-  .pill.live{color:var(--ok);background:var(--ok-bg)}
-  .pill.demo{color:var(--accent);background:var(--accent-soft)}
-  .pill.wip{color:var(--warn);background:var(--warn-bg)}
-  .card h3{font-size:18px;line-height:1.35;margin-bottom:6px}
-  .card .sub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
-  .card ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
-  .card li{font-size:13.5px;color:#333b47;padding-left:14px;position:relative}
-  .card li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:12px}
-  .tag{font-size:11px;color:#495264;background:#f1f3f7;border-radius:4px;padding:2px 7px}
-  .links{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}
-  .links a{color:var(--accent);text-decoration:none;font-weight:700;border-bottom:1px solid transparent}
-  .links a:hover{border-color:var(--accent)}
-  .links span{color:#a3aab7}
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-  .skill{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-  .skill h4{font-size:12px;letter-spacing:.5px;color:var(--muted);margin-bottom:6px}
-  .skill p{font-size:13px;color:#2f3743}
-  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:#8b93a3;
-    display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-  footer a{color:#6b7484;text-decoration:none}
-  @media (max-width:600px){ .name{font-size:32px} .wrap{padding:36px 18px 56px} }
-  @media print{ body{background:#fff} .card:hover{box-shadow:none;transform:none} }
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:14px;padding:22px;
+    display:flex;flex-direction:column;position:relative;overflow:hidden;
+    transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .card::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
+    background:radial-gradient(240px 120px at 100% 0, rgba(94,234,212,.08), transparent 70%);opacity:0;transition:opacity .2s}
+  .card:hover{border-color:#2b4058;transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .card:hover::after{opacity:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;
+    padding:3px 9px;border-radius:999px;margin-bottom:14px;width:fit-content;letter-spacing:.3px}
+  .pill.live{color:var(--mint);background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.25)}
+  .pill.demo{color:var(--blue);background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.25)}
+  .pill.local{color:var(--amber);background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.25)}
+  .pill.collab{color:var(--rose);background:rgba(251,113,133,.10);border:1px solid rgba(251,113,133,.25)}
+  .card h3{font-size:18.5px;line-height:1.4;margin-bottom:6px}
+  .card .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+  .card li{font-size:13.5px;color:#c2cede;padding-left:15px;position:relative}
+  .card li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;
+    background:var(--mint);box-shadow:0 0 8px rgba(94,234,212,.5)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:14px}
+  .tag{font-size:11px;color:#9fb0c4;background:#0b121a;border:1px solid #1c2735;border-radius:5px;padding:2px 7px}
+  .links{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;align-items:center}
+  .links a{color:var(--mint);text-decoration:none;font-weight:700;border-bottom:1px solid transparent}
+  .links a:hover{border-color:var(--mint)}
+  .links span{color:var(--dim);font-size:12px}
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .skill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .skill h4{font-size:11.5px;letter-spacing:1px;color:var(--dim);margin-bottom:8px;text-transform:uppercase}
+  .skill p{font-size:13px;color:#c2cede}
+  .note{font-size:12px;color:var(--dim);margin-top:10px}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim);
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  footer a{color:#9fb0c4;text-decoration:none}
+  footer a:hover{color:var(--mint)}
+  @media (max-width:600px){ .name{font-size:32px} .wrap{padding:40px 18px 56px} }
+  @media print{
+    body{background:#fff;color:#111}
+    .card,.skill{background:#fff;border-color:#ddd;box-shadow:none}
+    .card h3,.lead,.card li,.skill p{color:#111}
+    .links a{color:#1f4e79}
+    .note,footer{color:#666}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <div class="name">刘艺</div>
-    <div class="role">FDE 实习生方向 · 开发 + 产品视角</div>
+    <div class="name">刘艺<span>.</span></div>
+    <div class="role">计算机科学与技术 · 2028 届｜AI 应用与全栈开发</div>
     <div class="meta">
-      <span>江西财经大学 · 计算机科学与技术 · 2028 届</span>
-      <span>杭州 · 每周可到岗 4–5 天 · 可连续 3 个月以上 <span class="badge">可实习</span></span>
-      <a href="tel:13516618589">13516618589</a>
+      <span>江西财经大学 · 计算机与人工智能学院</span>
       <a href="mailto:13516618589@163.com">13516618589@163.com</a>
-      <a href="https://github.com/shawn030561" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/shawn030561" target="_blank" rel="noopener">github.com/shawn030561</a>
+      <span>简历可邮件索取 <span class="badge">2028 届</span></span>
     </div>
   </header>
 
   <section>
-    <h2>关于我</h2>
+    <h2>关于</h2>
     <p class="lead">
-      计算机专业在读，<b>Python / JavaScript / C 能独立写出可运行代码</b>；习惯把一句模糊需求拆成可验收条目，再交付成能跑的东西。
-      做过 RAG 客服、推荐系统和已上线的展示站，全程留痕：<b>需求 → 实现 → 部署 → 文档</b>。
-      短板也写在明处：还没有真实客户交付经验，MCP 还没独立写过 server；补法是接真实需求，把每次验收和复盘写下来。
+      我做前端也做后端，喜欢把想法做成<b>能点开、能跑起来</b>的东西。做过 RAG 客服、餐饮推荐系统和几个上线的小产品；
+      习惯把需求拆成可验收的条目，再把过程写成别人能照着跑的文档。下面五个项目，三个可以直接点开，两个可以现场演示。
     </p>
   </section>
 
   <section>
-    <h2>项目</h2>
+    <h2>作品</h2>
     <div class="grid">
 
       <article class="card">
         <span class="pill demo">在线 Demo · 交互演示</span>
-        <h3>小熊电器 · AI 智能客服（RAG 话术生成）</h3>
-        <div class="sub">2026.08 · 黑客松赛题 · 独立完成</div>
+        <h3>小熊电器 · AI 智能客服</h3>
+        <div class="sub">2026.08 · 个人项目 · 黑客松赛题</div>
         <ul>
           <li>覆盖京东 / 天猫 / 抖音 / 拼多多，按售前、售中、售后自动分流。</li>
           <li>BM25 检索产品库与平台规则，DeepSeek 生成带卖点 / 对比 / 促单的话术。</li>
-          <li>FastAPI 暴露 webhook 与健康检查，Streamlit 做演示；冒烟测试不耗 API。</li>
+          <li>FastAPI 提供 webhook 与健康检查，Streamlit 演示；冒烟测试不耗 API。</li>
         </ul>
         <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">BM25</span><span class="tag">DeepSeek</span><span class="tag">Streamlit</span></div>
         <div class="links">
@@ -109,9 +131,25 @@
       </article>
 
       <article class="card">
-        <span class="pill wip">本地可运行 · 演示视频录制中</span>
+        <span class="pill live">已上线 · GitHub Pages</span>
+        <h3>食在中国 · 地方美食文化展示站</h3>
+        <div class="sub">2026.06–2026.12 · 独立完成 · 课程实训</div>
+        <ul>
+          <li>React 18 + TypeScript + Vite + Tailwind，React Router 真实路由。</li>
+          <li>留言按 Supabase → localStorage 自动降级，不依赖后端也能用。</li>
+          <li>Actions 自动构建到 GitHub Pages；补 404.html 回退与子路径 base。</li>
+        </ul>
+        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Tailwind</span><span class="tag">Supabase</span></div>
+        <div class="links">
+          <a href="https://shawn030561.github.io/food-in-China/" target="_blank" rel="noopener">线上地址</a>
+          <a href="https://github.com/shawn030561/food-in-China" target="_blank" rel="noopener">代码仓库</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="pill local">本地运行 · 4 人组长</span>
         <h3>食光 · 本地餐饮推荐系统</h3>
-        <div class="sub">2026.10–2026.11 · 4 人 · 组长 · 软件工程课程实践</div>
+        <div class="sub">2026.10–2026.11 · 软件工程课程实践</div>
         <ul>
           <li>把「外卖选择困难 + 预算控制」收敛成 MVP 边界，产出可行性报告与用例 / 数据流图。</li>
           <li>FastAPI + SQLModel + SQLite：订单快照、软删除、CSV 事务导入、备份恢复、<code>/docs</code>。</li>
@@ -119,43 +157,58 @@
         </ul>
         <div class="tags"><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">pytest</span><span class="tag">原生 JS</span></div>
         <div class="links">
-          <span>演示视频待上传；需要可现场运行</span>
+          <span>需要可现场演示；报告可邮件索取</span>
         </div>
       </article>
 
       <article class="card">
-        <span class="pill live">已上线 · GitHub Pages</span>
-        <h3>食在中国 · 地方美食文化展示站</h3>
-        <div class="sub">2026.06–2026.12 · 课程实训 · 独立完成</div>
+        <span class="pill live">已上线 · 可玩</span>
+        <h3>期末周人格鉴定局</h3>
+        <div class="sub">2026.07 · 个人项目 · 单文件 Web 应用</div>
         <ul>
-          <li>从原生 HTML 重构成 React 18 + TypeScript + Vite + Tailwind，React Router 真实路由。</li>
-          <li>留言按 Supabase → localStorage 自动降级，不依赖后端也能用。</li>
-          <li>Actions 自动构建到 GitHub Pages；补 404.html 回退与子路径 base 配置。</li>
+          <li>20 道题 × 4 级强度，按社交、规划、情绪、执行、信仰五个维度算分。</li>
+          <li>输出人格编码与 22 种搞怪人格卡，含维度占比条与分享文案。</li>
+          <li>纯前端单文件，接入访问计数；17 次提交持续调样式与图片映射。</li>
         </ul>
-        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Tailwind</span><span class="tag">Supabase</span></div>
+        <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span></div>
         <div class="links">
-          <a href="https://shawn030561.github.io/food-in-China/" target="_blank" rel="noopener">线上地址</a>
-          <a href="https://github.com/shawn030561/food-in-China" target="_blank" rel="noopener">代码仓库</a>
-          <span>留言未配 Supabase 时用本地存储</span>
+          <a href="https://shawn030561.github.io/finals-ti-test/" target="_blank" rel="noopener">在线玩</a>
+          <a href="https://github.com/shawn030561/finals-ti-test" target="_blank" rel="noopener">代码仓库</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="pill collab">合作项目 · 前端 + 产品</span>
+        <h3>AI 工具 · 黑客松合作项目</h3>
+        <div class="sub">2026 · 与他人合作 · 匿名</div>
+        <ul>
+          <li>和队友从 0 定义产品形态与核心流程，确定第一版要做什么、不做什么。</li>
+          <li>负责前端页面与交互实现，把产品想法落成可演示的界面。</li>
+          <li>项目由队友持续维护；按约定，不公开名称与链接。</li>
+        </ul>
+        <div class="tags"><span class="tag">产品定义</span><span class="tag">前端实现</span><span class="tag">黑客松</span></div>
+        <div class="links">
+          <span>按约定不公开名称与链接</span>
         </div>
       </article>
 
     </div>
+    <p class="note">说明：小熊 Demo 是前端交互演示（预生成话术），真实链路需要本地配置 DeepSeek Key；食光为本地优先设计，不提供公网实例。</p>
   </section>
 
   <section>
     <h2>能力</h2>
     <div class="skills">
-      <div class="skill"><h4>语言</h4><p>Python（主力）、JavaScript / HTML / CSS、C、SQL；Java 基础语法</p></div>
-      <div class="skill"><h4>工程</h4><p>FastAPI / SQLModel / pytest、Git、Linux、Docker / Nginx 基础、Render、GitHub Pages</p></div>
-      <div class="skill"><h4>AI 与数据</h4><p>DeepSeek / Claude、AI 编程 CLI、RAG（BM25）、Prompt 设计、Agent / MCP 按文档接入</p></div>
-      <div class="skill"><h4>文档</h4><p>Markdown、技术方案 / 测试记录 / 复盘、draw.io、飞书；CET-4/6 已通过</p></div>
+      <div class="skill"><h4>语言</h4><p>Python、TypeScript / JavaScript、C、SQL</p></div>
+      <div class="skill"><h4>前端</h4><p>React 18、Vite、Tailwind、React Router、HTML / CSS</p></div>
+      <div class="skill"><h4>后端与数据</h4><p>FastAPI、SQLModel、SQLite、MySQL / SQL Server、pytest</p></div>
+      <div class="skill"><h4>工具</h4><p>Git、Linux、Docker / Nginx 基础、GitHub Actions、GitHub Pages</p></div>
     </div>
   </section>
 
   <footer>
-    <span>© 2026 刘艺 · 本页与简历版本保持一致</span>
-    <span><a href="https://github.com/shawn030561" target="_blank" rel="noopener">github.com/shawn030561</a></span>
+    <span>© 2026 刘艺 · 最近更新 2026-12</span>
+    <span><a href="mailto:13516618589@163.com">13516618589@163.com</a>　·　<a href="https://github.com/shawn030561" target="_blank" rel="noopener">GitHub</a></span>
   </footer>
 
 </div>
