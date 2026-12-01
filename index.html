@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
@@ -182,11 +182,14 @@
         <h3>Symy · AI 比价购物助手</h3>
         <div class="sub">2026.05–2026.09 · 黑客松合作 · 开源在 Symy-ai</div>
         <ul>
-          <li>早期做 AI 比价购物：搜索商品、按单价对比、预算内加购；后期转向“反算法诱导”的消费守护（少买一点，多活一点）。</li>
-          <li>我负责前端与产品：品牌绿双主题改造、主题切换组件、i18n 富文本修复；契约签署页与结果页的布局压缩、配色统一。</li>
-          <li>对照 MCP 的 search / compare / cart / chat 工具契约，对齐前端交互与错误提示；项目由队友持续维护。</li>
+          <li>产品：早期做 AI 比价购物（搜索、单价对比、预算内加购），后期转向“反算法诱导”的消费守护；我参与早期形态与页面流程定义。</li>
+          <li>主题系统：把单一深色改为品牌绿双主题（深色 #143527 / 浅色 #f1f8f4），在 globals.css 统一 shadcn 语义 token 与 surface 色阶，切换只动 token、不改组件。</li>
+          <li>切换与一致性：新增右上角 ThemeToggle，覆盖落地页与主应用，联动 viewport themeColor 与 opengraph-image，保证浏览器 UI 和分享卡片同色。</li>
+          <li>清理硬编码：把 status-indicator、hero-section、opengraph-image 的残留色收进 token；确认邮件按钮、底色、脚注也统一为品牌绿。</li>
+          <li>i18n：修 heroSubtitle 富文本 INVALID_TAG（裸 &lt;span&gt; → &lt;highlight&gt; + tr.rich），补 data-i18n-ph 占位符替换，新增 fEmailHint 双语。</li>
+          <li>页面：签署页姓名 / 邮箱 / 单位 / 头衔改单行布局，压缩纵向空间让备注免滚动；契约页标题居中，签署 / 契约 / 名单 / 结果四页配色统一。</li>
         </ul>
-        <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">shadcn/ui</span><span class="tag">MCP</span></div>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">shadcn/ui</span><span class="tag">CSS Variables</span><span class="tag">i18n</span></div>
         <div class="links">
           <a href="https://github.com/Symy-ai" target="_blank" rel="noopener">GitHub 组织</a>
           <a href="https://github.com/Symy-ai/Shopping" target="_blank" rel="noopener">MCP 服务仓库</a>
